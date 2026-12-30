@@ -657,3 +657,14 @@ button{border-color:#3d757e}
 .sun svg{max-height:max(calc(430*var(--u)),calc(100vh - 330*var(--u)))}
 .sun,.aside>div{padding:calc(18*var(--u)) calc(24*var(--u))}
 }
+/* overview: text starts near the window edge and is set larger */
+@media(min-width:961px){
+.bar-top,.band.wall{padding-left:4.5vw;padding-right:4.5vw}
+.title{--room:52.5vw}
+.title .mark h1{font-size:min(calc(80*var(--u)),4.9vw)}
+.title .mark img{width:min(calc(120*var(--u)),7.4vw)}
+.title .sub{font-size:min(calc(46*var(--u)),calc(var(--room)/24))}
+.title .authors{font-size:max(16px,min(calc(20.5*var(--u)),1.32vw));line-height:1.65}
+.title .affil,.title .affil p,.title .affil summary{font-size:max(15px,min(calc(18*var(--u)),1.16vw))}
+.title .authors,.title .affil{max-width:calc(var(--room) - 4vw)}
+}
