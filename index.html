@@ -1,1 +1,118 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SurgProcBench</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SurgProcBench project page</title>
+<meta name="claude:search" content="Project page for SurgProcBench, a benchmark of online procedural understanding in surgical videos, and SurgVER, a training-free method. Visitors move between tabbed views to watch short surgical clips that stop at the query time, answer sample multiple-choice questions, and sort a leaderboard. They also play an animated account of how the dataset was built and a replay of a model answering questions through one operation. Dark teal medical-monitor style with video, charts and tables.">
+<meta name="description" content="SurgProcBench: 4,876 questions on 422 surgical videos that test whether multimodal models understand an operation using only the video seen so far.">
+<meta property="og:title" content="SurgProcBench: Benchmarking and Advancing Online Procedural Understanding in Surgical Videos">
+<meta property="og:image" content="https://zhousheng97.github.io/SurgProcBench/media/wall.jpg">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar-top" aria-label="Pages"><a class="brand" href="#overview"><img src="media/logo.png" alt="" width="32" height="32">SurgProcBench</a><div class="scroll"><a href="#overview" data-nav="overview">Overview</a><a href="#samples" data-nav="samples">Samples</a><a href="#dataset" data-nav="dataset">Dataset</a><a href="#results" data-nav="results">Leaderboard</a><a href="#demo" data-nav="demo">Demo</a><a href="#cite" data-nav="cite">Cite</a></div></nav>
+<main>
+<div class="view" data-view="overview">
+<header class="band wall">
+<video id="wall" muted loop playsinline preload="auto" poster="media/wall.jpg" src="media/wall.mp4" aria-hidden="true" tabindex="-1"></video>
+<div class="future" aria-hidden="true"></div>
+<div class="title">
+<div class="mark"><img src="media/logo.png" alt="SurgProcBench logo" width="96" height="96"><h1>SurgProcBench</h1></div>
+<p class="sub">Benchmarking and Advancing<br>Online Procedural Understanding in Surgical Videos</p>
+<p class="authors">Sheng Zhou<sup>1</sup>, Lihua Que<sup>2</sup>, Xiangpeng Zou<sup>3,4</sup>, Junbin Xiao<sup>2</sup>, Yusen Zhou<sup>5</sup>, Yujiang Li<sup>6</sup>, Jianping Zhou<sup>6</sup>, Ghaleb A. Al-Mekhlafi<sup>7</sup>, Walid Yasser Alkarmo<sup>8</sup>, Xun Yang<sup>2</sup>, Meng Wang<sup>9</sup>, Ahmed Abdelsalam<sup>7,10,<span class="ast">*</span></sup>, Raed A. Azhar<sup>11,7,<span class="ast">*</span></sup>, Yanda Meng<sup>1,<span class="ast">*</span></sup></p>
+<div class="affil"><details><summary>Affiliations</summary><p><sup>1</sup>King Abdullah University of Science and Technology. <sup>2</sup>University of Science and Technology of China. <sup>3</sup>Sun Yat-sen University Cancer Center. <sup>4</sup>State Key Laboratory of Oncology in Southern China. <sup>5</sup>Tangdu Hospital, Air Force Medical University. <sup>6</sup>The Tenth Affiliated Hospital of Southern Medical University (Dongguan People's Hospital). <sup>7</sup>Dr. Soliman Fakeeh Hospital. <sup>8</sup>Umm Al-Qura University. <sup>9</sup>Hefei University of Technology. <sup>10</sup>Fakeeh College for Medical Sciences. <sup>11</sup>King Abdulaziz University.</p></details>
+<p><sup><span class="ast">*</span></sup>Corresponding authors.</p></div>
+</div>
+<button id="wallBtn" type="button">Pause background</button>
+</header>
+</div>
+
+<div class="view" data-view="samples">
+<div class="band top plain"><h1>Watch the clip, then answer</h1><p class="measure">Real surgical footage. Each clip stops when the question is asked.</p></div>
+<div class="band body">
+<section class="panel" data-id="categories">
+<div id="grid"><div id="cats"></div></div>
+<div id="viewer" hidden><div class="head"><button id="back" type="button">All samples</button><div class="seg"><button id="prevS" type="button">Previous</button><button id="nextS" type="button">Next</button></div></div>
+<div class="split sample"><div id="samplePlayer"></div><div id="sampleQ"></div></div></div>
+<p class="note">This page shows only the last seconds. The models saw images from the whole video up to that moment.</p>
+</section>
+<p class="onward"><a class="go" href="#cite"></a></p>
+</div>
+</div>
+
+<div class="view" data-view="dataset">
+<div class="band top"><h1>4,876 questions on 422 surgical videos</h1><p class="measure">Each question is answered using only the video seen so far.</p><div class="tabs scroll" aria-label="Topics on this page"><a href="#statistics">What is in it</a><a href="#construction">How it was built</a></div></div>
+<div class="band body">
+<section class="panel" data-id="statistics">
+<div class="stats"><figure class="sun"><svg id="sun" viewBox="0 0 860 600" role="group" aria-label="Questions by dimension and category"></svg></figure>
+<div class="aside"><div><h2>Questions by procedure</h2><p class="sub">Procedure videos: 3,076 questions</p><div id="statSpec"></div><div class="inst"><p class="sub rest">Instructional videos: 1,800 questions</p><!-- type size follows the number of videos --><p class="cloud"><span class="a" style="font-size:14.0px">Gastrectomy</span> <span class="b" style="font-size:17.3px">Lung resection</span> <span class="c" style="font-size:16.3px">Mastectomy</span> <span class="b" style="font-size:18.7px">Hysterectomy</span> <span class="a" style="font-size:20.6px">Neck dissection</span> <span class="a" style="font-size:27.0px">Colorectal resection</span> <span class="c" style="font-size:23.6px">Thyroidectomy</span> <span class="b" style="font-size:24.2px">Hernia repair</span> <span class="c" style="font-size:19.7px">Pilonidal excision</span> <span class="a" style="font-size:18.0px">Nephrectomy</span> <span class="b" style="font-size:17.3px">Appendectomy</span> <span class="c" style="font-size:19.2px">Fistula repair</span> <span class="a" style="font-size:18.0px">Adrenalectomy</span> <span class="b" style="font-size:14.0px">Antireflux surgery</span></p></div></div></div></div>
+<details class="counts"><summary>All category counts</summary><div class="scroll"><table id="statTable"></table></div></details>
+</section>
+<section class="panel" data-id="construction">
+<div class="build" id="build"><div id="buildTxt"></div><div id="buildPic"></div></div>
+<div class="stepbar" id="buildBar" role="group" aria-label="Construction steps"></div>
+</section>
+<p class="onward"><a class="go" href="#cite"></a></p>
+</div>
+</div>
+
+<div class="view" data-view="results">
+<div class="band top plain"><h1>Leaderboard</h1><p class="measure">Accuracy (%) of 33 models on all 4,876 questions.</p></div>
+<div class="band body">
+<section class="panel" data-id="leaderboard">
+<div class="head"><p class="measure">Ranked by Micro accuracy. Click a column to sort.</p><div class="seg" id="lbTabs" role="group" aria-label="Model group"></div></div>
+
+  <div class="scroll tall"><table id="lb"></table></div>
+  <div class="key"><div style="--c:var(--h)"><b>History</b><span><i>AO</i>Anatomical outcome tracking</span><span><i>DR</i>Decision rationale explanation</span><span><i>OS</i>Operative segment summarization</span><span><i>PE</i>Prior event retrieval</span></div><div style="--c:var(--f)"><b>Field</b><span><i>AT</i>Anatomy and tissue identification</span><span><i>IN</i>Instrument and material recognition</span><span><i>SR</i>Spatial relation perception</span><span><i>FC</i>Field condition assessment</span></div><div style="--c:var(--s)"><b>State</b><span><i>SP</i>Step and phase localization</span><span><i>OA</i>Operative action interpretation</span><span><i>OI</i>Operative intent inference</span><span><i>RA</i>Readiness assessment</span><span><i>ST</i>Surgical technique analysis</span></div><div style="--c:var(--p)"><b>Progress</b><span><i>PC</i>Prerequisite condition verification</span><span><i>RP</i>Risk and precaution anticipation</span><span><i>WT</i>Workflow transition prediction</span></div></div>
+<p class="note">Micro: accuracy over all questions. Macro: average over the 16 categories. Images per question: 64 for open-source models (30 recent, 34 earlier), 32 for proprietary models (8 recent, 24 earlier).</p>
+
+</section>
+<p class="onward"><a class="go" href="#cite"></a></p>
+</div>
+</div>
+
+<div class="view" data-view="demo">
+<div class="band top plain"><h1>Follow an operation as it unfolds</h1><p class="measure">Our model answers from the video so far, without seeing what comes next.</p></div>
+<div class="band body">
+<section class="panel" data-id="operation">
+<div class="stepbar" id="opBar" role="group" aria-label="Questions during the operation"></div>
+<div id="op" class="op"></div>
+<p class="note">Recorded answers from our model, SurgVER, on one gallbladder removal (Cholec80 video 19). Eight correct answers were selected and shortened; full results are in the paper. The model looks back at most 10 minutes.</p>
+</section>
+<p class="onward"><a class="go" href="#cite"></a></p>
+</div>
+</div>
+<div class="view" data-view="cite">
+<div class="band top plain"><h1>Release and citation</h1><p class="measure">The benchmark and code will be released on this page.</p>
+<!-- Placeholder links: replace each href with the real address and delete its <small>Coming soon</small> -->
+<ul class="release"><li><a class="soon" href="https://zhousheng97.github.io/SurgProcBench/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.300 7.5-3v-13M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3"/></svg><span><b>Dataset</b><small>Coming soon</small></span></a></li><li><a class="soon" href="https://zhousheng97.github.io/SurgProcBench/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15"/></svg><span><b>Code</b><small>Coming soon</small></span></a></li></ul></div>
+<div class="band body">
+<div class="head"><h3>BibTeX</h3><button id="copy" type="button">Copy</button></div>
+      <pre id="bib">@misc{zhou2026surgprocbench,
+  title  = {SurgProcBench: Benchmarking and Advancing Online
+            Procedural Understanding in Surgical Videos},
+  author = {Zhou, Sheng and Que, Lihua and Zou, Xiangpeng and
+            Xiao, Junbin and Zhou, Yusen and Li, Yujiang and
+            Zhou, Jianping and Al-Mekhlafi, Ghaleb A. and
+            Alkarmo, Walid Yasser and Yang, Xun and Wang, Meng and
+            Abdelsalam, Ahmed and Azhar, Raed A. and Meng, Yanda},
+  year   = {2026},
+  url    = {https://zhousheng97.github.io/SurgProcBench/}
+}</pre>
+<footer>
+    <h3>Footage credits</h3>
+    <p>Clips are short, cropped, silent excerpts for non-commercial research. Cholecystectomy: <a href="http://camma.u-strasbg.fr/datasets">Cholec80</a> (Twinanda et al., 2016), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Transsphenoidal surgery: <a href="https://doi.org/10.5522/04/27004666">PitVQA</a> (He et al., 2024), CC BY-NC-SA 4.0. Prostatectomy: <a href="https://github.com/BCV-Uniandes/TAPIR">PSI-AVA</a> (Valderrama et al., 2022), MIT. Submucosal dissection: <a href="https://github.com/gkw0010/CoPESD">CoPESD</a> (Wang et al., 2024), CC BY 4.0 (still image). Instructional videos: one clip and one still from public videos in SurgeryVideoQA, and two clips and one still from WebSurg (IRCAD) videos in SVU-31K; rights remain with their owners. Excerpts adapted from CC BY-NC-SA material are shared under the same license.</p>
+  <p class="fine">SurgProcBench is a research benchmark. Neither its questions nor the model outputs shown here are clinical advice.</p>
+</footer>
+</div>
+</div>
+</main>
+
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="page.js"></script>
+<script src="cursor.js"></script>
+</body>
+</html>
